@@ -162,9 +162,15 @@ public class SteamBoilerBlockEntity extends FluidTankBlockEntity {
 		normalBurners = tag.getInt(NBT_NORMAL_BURNERS);
 	}
 
+	/**
+	 * 结构数据只由控制器写入, 与父类处理尺寸和水罐的口径一致.
+	 */
 	@Override
 	public void write(CompoundTag tag, HolderLookup.Provider provider, boolean clientPacket) {
 		super.write(tag, provider, clientPacket);
+		if (!isController()) {
+			return;
+		}
 		tag.put(NBT_STEAM_TANK, steamTank.writeToNBT(provider, new CompoundTag()));
 		tag.putBoolean(NBT_COMPONENT, hasComponent);
 		tag.putBoolean(NBT_SUPERHEATED, superheated);
