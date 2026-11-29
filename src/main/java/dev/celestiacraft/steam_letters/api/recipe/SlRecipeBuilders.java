@@ -5,7 +5,6 @@ import dev.celestiacraft.steam_letters.common.recipe.SimpleRecipeTypeInfo;
 import dev.celestiacraft.steam_letters.common.register.SlRecipeTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.neoforged.neoforge.common.NeoForge;
