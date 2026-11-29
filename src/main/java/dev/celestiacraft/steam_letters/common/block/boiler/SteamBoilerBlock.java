@@ -98,7 +98,7 @@ public class SteamBoilerBlock extends FluidTankBlock implements ISteamEngineBloc
 	}
 
 	/**
-	 * 过热蒸汽组件只装在控制器那一格: 手持组件安装, 空手拆下.
+	 * 过热蒸汽组件只装在控制器那一格: 手持组件安装, 潜行空手拆下.
 	 *
 	 * @return 本次交互是否已被组件处理
 	 */
@@ -117,7 +117,7 @@ public class SteamBoilerBlock extends FluidTankBlock implements ISteamEngineBloc
 			return true;
 		}
 
-		if (hand != InteractionHand.MAIN_HAND || !stack.isEmpty() || !controller.hasComponent()) {
+		if (hand != InteractionHand.MAIN_HAND || !stack.isEmpty() || !player.isCrouching() || !controller.hasComponent()) {
 			return false;
 		}
 		if (level.isClientSide()) {

@@ -1,5 +1,6 @@
 package dev.celestiacraft.steam_letters.common.block.boiler;
 
+import com.simibubi.create.api.boiler.BoilerHeater;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
@@ -38,7 +39,7 @@ import java.util.Locale;
  * 多方块锅炉储罐的方块实体.
  * <p>
  * 结构成形与容量规则沿用原版的流体储罐, 但储罐分成两个槽: 槽 0 存水且只可注入,
- * 槽 1 存蒸汽且只可抽出. 结构下方一圈烈焰人燃烧室的热量决定等级, 等级决定每 tick 的产汽量.
+ * 槽 1 存蒸汽且只可抽出. 结构下方一层热源的热量等级决定等级, 等级决定每 tick 的产汽量.
  */
 public class SteamBoilerBlockEntity extends FluidTankBlockEntity {
 	public static final int TANK_WATER = 0;
@@ -71,6 +72,8 @@ public class SteamBoilerBlockEntity extends FluidTankBlockEntity {
 	private static final double BLOCKS_PER_LEVEL = 4.0D;
 	public static final int MIN_WIDTH = 2;
 	private static final int HEAT_SAMPLE_RATE = 5;
+
+	private static final float SUPERHEATED_HEAT = 2.0F;
 	private static final float GAUGE_LERP = 0.25F;
 
 	@Getter
@@ -430,7 +433,8 @@ public class SteamBoilerBlockEntity extends FluidTankBlockEntity {
 	}
 
 	/**
-	 * 统计结构正下方一层烈焰人燃烧室, 只有超级状态记正分, 其余状态与空位一样不参与计算.
+	 * 统计结构正下方一层的热源, 只有过热级 (蓝火) 记正分, 其余热源与空位一样不参与计算.
+	 * 热量等级取自 Create 的热源注册表, 因此流体, 电动一类的改造燃烧室同样生效.
 	 */
 	private void updateHeatLevel() {
 		int hot = 0;
@@ -439,11 +443,7 @@ public class SteamBoilerBlockEntity extends FluidTankBlockEntity {
 			BlockPos base = worldPosition.below();
 			for (int x = 0; x < width; x++) {
 				for (int z = 0; z < width; z++) {
-					BlockState state = level.getBlockState(base.offset(x, 0, z));
-					if (!(state.getBlock() instanceof BlazeBurnerBlock)) {
-						continue;
-					}
-					if (state.getValue(BlazeBurnerBlock.HEAT_LEVEL) == BlazeBurnerBlock.HeatLevel.SEETHING) {
+					if (isSuperheatedHeat(base.offset(x, 0, z))) {
 						hot++;
 					}
 				}
@@ -464,7 +464,19 @@ public class SteamBoilerBlockEntity extends FluidTankBlockEntity {
 	}
 
 	/**
-	 * 至少一台超级燃烧室才开工; 等级再受方块数限制.
+	 * 该格是否为过热级热源. 未向 Create 注册热源的方块回退到自身的 heatLevel 属性.
+	 */
+	private boolean isSuperheatedHeat(BlockPos pos) {
+		BlockState state = level.getBlockState(pos);
+		float heat = BoilerHeater.findHeat(level, pos, state);
+		if (heat >= 0.0F) {
+			return heat >= SUPERHEATED_HEAT;
+		}
+		return BlazeBurnerBlock.getHeatLevelOf(state) == BlazeBurnerBlock.HeatLevel.SEETHING;
+	}
+
+	/**
+	 * 至少一台过热级热源才开工; 等级再受方块数限制.
 	 */
 	private double calculateLevel(int hot, int normal) {
 		if (hot <= 0) {
