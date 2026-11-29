@@ -40,7 +40,7 @@ public class SteamFlywheelBlock extends HorizontalKineticBlock implements IBE<St
 	public SteamFlywheelBlock(Properties properties, SteamFlywheelSpec spec) {
 		super(properties.noOcclusion());
 		this.spec = spec;
-		this.material = spec.getMaterial();
+		material = spec.getMaterial();
 		registerDefaultState(defaultBlockState()
 				.setValue(CONNECTION, ConnectionState.NONE));
 	}
@@ -97,9 +97,14 @@ public class SteamFlywheelBlock extends HorizontalKineticBlock implements IBE<St
 		world.setBlock(pos, state.setValue(CONNECTION, connection), 18);
 	}
 
+	/**
+	 * 轴向两侧都能接轴: 一根轴可以直接穿过飞轮, 多台飞轮因此能串在同一根轴上.
+	 * <p>
+	 * 与引擎的配对走侧向 ({@link #CONNECTION}), 不占轴口, 所以通轴不影响配对.
+	 */
 	@Override
-	public boolean hasShaftTowards(LevelReader world, BlockPos pos, BlockState state, Direction face) {
-		return face == state.getValue(HORIZONTAL_FACING).getOpposite();
+	public boolean hasShaftTowards(LevelReader reader, BlockPos pos, BlockState state, Direction direction) {
+		return direction.getAxis() == state.getValue(HORIZONTAL_FACING).getAxis();
 	}
 
 	@Override

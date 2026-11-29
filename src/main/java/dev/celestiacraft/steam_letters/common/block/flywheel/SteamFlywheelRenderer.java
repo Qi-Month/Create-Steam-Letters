@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * 飞轮的后端渲染: 半轴交给父类, 轮盘与四根传动杆在这里补上.
+ * 飞轮的后端渲染: 半轴由 {@link #renderShafts} 补齐, 轮盘与四根传动杆也在这里补上.
  * <p>
  * 平时只要 Flywheel 可视化后端可用就提前返回, 由 {@link SteamFlywheelInstance} 负责画这些部件.
  * 唯一例外是光影包生效时: 原版的 rotating 实例类型在光影下可能被整批丢弃, 这时继续用这里的
@@ -44,8 +44,8 @@ public class SteamFlywheelRenderer extends KineticBlockEntityRenderer<SteamFlywh
 	protected void renderSafe(SteamFlywheelBlockEntity entity, float partialTicks, PoseStack stack, MultiBufferSource source, int light, int overlay) {
 		super.renderSafe(entity, partialTicks, stack, source, light, overlay);
 
-		if (entity.getLevel() != null && VisualizationManager.supportsVisualization(entity.getLevel())
-				&& !ShaderCompat.isShaderPackInUse()) {
+		boolean visualized = entity.getLevel() != null && VisualizationManager.supportsVisualization(entity.getLevel());
+		if (visualized && !ShaderCompat.isShaderPackInUse()) {
 			return;
 		}
 
@@ -56,6 +56,8 @@ public class SteamFlywheelRenderer extends KineticBlockEntityRenderer<SteamFlywh
 		float angle = entity.angle + speed * partialTicks;
 
 		VertexConsumer buffer = source.getBuffer(RenderType.solid());
+
+		renderShafts(entity, state, facing, angle, visualized, stack, buffer, light);
 
 		Direction connection = SteamFlywheelBlock.getConnection(state);
 		if (connection != null) {
@@ -80,6 +82,19 @@ public class SteamFlywheelRenderer extends KineticBlockEntityRenderer<SteamFlywh
 		wheel.renderInto(stack, buffer);
 	}
 
+	private void renderShafts(SteamFlywheelBlockEntity entity, BlockState state, Direction direction, float angle, boolean visualized, PoseStack stack, VertexConsumer consumer, int light) {
+		if (visualized) {
+			renderHalfShaft(entity, state, direction.getOpposite(), angle, stack, consumer, light);
+		}
+		renderHalfShaft(entity, state, direction, angle, stack, consumer, light);
+	}
+
+	private void renderHalfShaft(SteamFlywheelBlockEntity entity, BlockState state, Direction direction, float angle, PoseStack stack, VertexConsumer buffer, int light) {
+		SuperByteBuffer half = CachedBuffers.partialFacing(AllPartialModels.SHAFT_HALF, state, direction);
+		kineticRotationTransform(half, entity, state.getValue(HorizontalKineticBlock.HORIZONTAL_FACING).getAxis(), AngleHelper.rad(angle), light);
+		half.renderInto(stack, buffer);
+	}
+
 	/**
 	 * 轮盘与四根传动杆都跟随方块自己的材质.
 	 */
@@ -87,6 +102,10 @@ public class SteamFlywheelRenderer extends KineticBlockEntityRenderer<SteamFlywh
 		return state.getBlock() instanceof SteamFlywheelBlock flywheel ? flywheel.getMaterial() : SlApis.loadResource("bronze");
 	}
 
+	/**
+	 * 父类只在没有可视化后端时用这个方法画半轴, 这里给的是 facing 反向的那一半, 另一面由
+	 * {@link #renderShafts} 补上.
+	 */
 	@Override
 	protected SuperByteBuffer getRotatedModel(SteamFlywheelBlockEntity entity, BlockState state) {
 		return CachedBuffers.partialFacing(AllPartialModels.SHAFT_HALF, state, state.getValue(HorizontalKineticBlock.HORIZONTAL_FACING).getOpposite());
