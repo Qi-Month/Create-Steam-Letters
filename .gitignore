@@ -16,3 +16,4 @@ build
 /clear
 .vscode/
 /.tmp-inspect
+/artifacts

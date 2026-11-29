@@ -1,13 +1,21 @@
 package dev.celestiacraft.steam_letters.common.block.boiler;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import com.simibubi.create.api.boiler.BoilerHeater;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
-import dev.celestiacraft.steam_letters.api.SlTranKeys;
+
+import dev.celestiacraft.steam_letters.api.machine.heat.IHeatSource;
 import dev.celestiacraft.steam_letters.api.machine.ISteamEngineBlock;
 import dev.celestiacraft.steam_letters.api.machine.SteamEngineSpec;
-import dev.celestiacraft.steam_letters.api.machine.heat.IHeatSource;
+import dev.celestiacraft.steam_letters.api.SlTranKeys;
 import dev.celestiacraft.steam_letters.client.lang.SlLang;
 import dev.celestiacraft.steam_letters.config.common.SteamBoilerConfig;
 import dev.celestiacraft.steam_letters.config.common.SteamConfig;
@@ -25,15 +33,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
+import net.minecraftforge.fluids.FluidStack;
 
 /**
  * 多方块锅炉储罐的方块实体.
@@ -167,11 +169,18 @@ public class SteamBoilerBlockEntity extends FluidTankBlockEntity {
 		boilerLevel = compound.getDouble(NBT_LEVEL);
 		superheatedBurners = compound.getInt(NBT_BURNERS);
 		normalBurners = compound.getInt(NBT_NORMAL_BURNERS);
+		refreshBoilerCapability();
 	}
 
+	/**
+	 * 结构数据只由控制器写入, 与父类处理尺寸和水罐的口径一致.
+	 */
 	@Override
 	public void write(CompoundTag compound, boolean clientPacket) {
 		super.write(compound, clientPacket);
+		if (!isController()) {
+			return;
+		}
 		compound.put(NBT_STEAM_TANK, steamTank.writeToNBT(new CompoundTag()));
 		compound.putBoolean(NBT_COMPONENT, hasComponent);
 		compound.putBoolean(NBT_SUPERHEATED, superheated);
@@ -182,8 +191,7 @@ public class SteamBoilerBlockEntity extends FluidTankBlockEntity {
 	}
 
 	/**
-	 * 原版的锅炉体系只在贴着蒸汽引擎或蒸汽哨时激活, 本锅炉不参与那套等级,
-	 * 因此结构变化后只刷新自己的热量等级.
+	 * 原版锅炉只认引擎激活, 本锅炉结构变化后刷新热量等级并逐格重建流体能力.
 	 */
 	@Override
 	public void updateBoilerState() {
@@ -191,6 +199,53 @@ public class SteamBoilerBlockEntity extends FluidTankBlockEntity {
 			return;
 		}
 		updateHeatLevel();
+		refreshStructureCapabilities();
+	}
+
+	/**
+	 * 逐格重建结构内的流体能力, 父类那次刷新只动它自己的字段.
+	 */
+	private void refreshStructureCapabilities() {
+		if (level == null || level.isClientSide()) {
+			return;
+		}
+		for (int y = 0; y < height; y++) {
+			for (int x = 0; x < width; x++) {
+				for (int z = 0; z < width; z++) {
+					if (!(level.getBlockEntity(worldPosition.offset(x, y, z)) instanceof SteamBoilerBlockEntity boiler)) {
+						continue;
+					}
+					boiler.refreshBoilerCapability();
+				}
+			}
+		}
+	}
+
+	/**
+	 * 结构成形时立刻重建本格能力, 让非控制器格改为指向控制器.
+	 */
+	@Override
+	public void setController(BlockPos pos) {
+		super.setController(pos);
+		refreshBoilerCapability();
+	}
+
+	/**
+	 * 结构分裂时父类只清自己的字段, 这里跟着重建, 否则能力仍指向旧的控制器.
+	 */
+	@Override
+	public void removeController(boolean keepFluids) {
+		super.removeController(keepFluids);
+		refreshBoilerCapability();
+	}
+
+	/**
+	 * 结构尺寸或连通性变化后重建本格能力, 方块状态与锅炉数据交给父类.
+	 */
+	@Override
+	public void notifyMultiUpdated() {
+		super.notifyMultiUpdated();
+		refreshBoilerCapability();
 	}
 
 	/**
@@ -202,9 +257,21 @@ public class SteamBoilerBlockEntity extends FluidTankBlockEntity {
 			return super.getCapability(capability, side);
 		}
 		if (!boilerCapability.isPresent()) {
-			boilerCapability = LazyOptional.of(this::getBoilerHandler);
+			refreshBoilerCapability();
 		}
 		return boilerCapability.cast();
+	}
+
+	/**
+	 * 重建对外的双槽能力, 解析过的懒加载不会再问一次控制器是谁.
+	 */
+	private void refreshBoilerCapability() {
+		LazyOptional<IFluidHandler> previous = boilerCapability;
+		boilerCapability = LazyOptional.of(this::getBoilerHandler);
+		if (!previous.isPresent()) {
+			return;
+		}
+		previous.invalidate();
 	}
 
 	@Override
