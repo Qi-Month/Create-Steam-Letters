@@ -304,6 +304,8 @@ public class Chinese {
 		provider.add(ConfigModule.translationKey("steam_burner", "superheated_heatup_multiplier"), "燃烧过热燃料时的升温速度倍率");
 
 		provider.add(ConfigModule.translationKey("steam_engine"), "飞轮引擎");
+		provider.add(ConfigModule.translationKey("steam_engine", "exhaust_particles"), "排气口喷出烟雾粒子");
+		provider.add(ConfigModule.translationKey("steam_engine", "exhaust_sound"), "排气口播放音效");
 		provider.add(ConfigModule.translationKey("steam_engine", "heatup_seconds"), "预热时长(秒)");
 		provider.add(ConfigModule.translationKey("steam_engine", "suck_efficiency"), "飞轮引擎从锅炉直抽蒸汽的效率(0.75 即 25% 损耗)");
 		provider.add(ConfigModule.translationKey("steam_engine", "superheated_acceleration_multiplier"), "使用过热蒸汽时预热时长的缩短倍率");
@@ -391,6 +393,8 @@ public class Chinese {
 				燃烧过热燃料且热量未达到最高热量时, 升温时间除以该倍率.
 				4.0 表示升温速度快 4 倍.""");
 
+		comment(provider, ConfigModule.translationKey("steam_engine", "exhaust_particles"), "飞轮引擎运转时是否从排气口喷出烟雾粒子.");
+		comment(provider, ConfigModule.translationKey("steam_engine", "exhaust_sound"), "飞轮引擎运转时是否播放排气音效.");
 		comment(provider, ConfigModule.translationKey("steam_engine", "heatup_seconds"), """
 				飞轮引擎从开始供汽到输出满档应力所需的秒数.
 				预热时长四等分, 蒸汽消耗依次为满负荷的 25%, 50%, 75%, 100%.

@@ -8,6 +8,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * <p>
  * 直抽效率对所有引擎统一生效; 其余项为过热蒸汽与预热过程的机制倍率.
  * 预热时长按秒配置, 与引擎的最高蒸汽消耗量无关.
+ * 排气粒子与排气音效各有开关, 只影响客户端表现.
  */
 public class SteamEngineConfig extends ConfigModule {
 	public static ModConfigSpec.DoubleValue
@@ -16,6 +17,10 @@ public class SteamEngineConfig extends ConfigModule {
 			HEATUP_SECONDS,
 			SUPERHEATED_ACCELERATION_MULTIPLIER,
 			SUPERHEATED_OUTPUT_MULTIPLIER;
+
+	public static ModConfigSpec.BooleanValue
+			EXHAUST_PARTICLES,
+			EXHAUST_SOUND;
 
 	public SteamEngineConfig(ModConfigSpec.Builder builder) {
 		super(builder, "steam_engine");
@@ -52,5 +57,14 @@ public class SteamEngineConfig extends ConfigModule {
 		SUPERHEATED_OUTPUT_MULTIPLIER = builder.translation(key("superheated_output_multiplier"))
 				.comment("Stress output multiplier applied while running on superheated steam.")
 				.defineInRange("superheated_output_multiplier", 1.5D, 1.0D, 100.0D);
+
+		EXHAUST_PARTICLES = builder.translation(key("exhaust_particles"))
+				.comment("Whether the running flywheel engine emits smoke particles from its "
+					+ "exhaust port.")
+				.define("exhaust_particles", true);
+
+		EXHAUST_SOUND = builder.translation(key("exhaust_sound"))
+				.comment("Whether the running flywheel engine plays a sound from its exhaust port.")
+				.define("exhaust_sound", true);
 	}
 }
