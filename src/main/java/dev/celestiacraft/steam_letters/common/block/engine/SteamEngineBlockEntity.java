@@ -1,5 +1,6 @@
 package dev.celestiacraft.steam_letters.common.block.engine;
 
+import com.simibubi.create.AllSoundEvents;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -9,20 +10,19 @@ import dev.celestiacraft.steam_letters.client.lang.SlLang;
 import dev.celestiacraft.steam_letters.common.block.flywheel.SteamFlywheelBlock;
 import dev.celestiacraft.steam_letters.common.block.flywheel.SteamFlywheelBlockEntity;
 import dev.celestiacraft.steam_letters.common.register.SlFluids;
+import dev.celestiacraft.steam_letters.common.register.SlParticles;
 import dev.celestiacraft.steam_letters.config.common.SteamEngineConfig;
 import lombok.Getter;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import dev.celestiacraft.steam_letters.common.register.SlParticles;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -470,12 +470,12 @@ public class SteamEngineBlockEntity extends SmartBlockEntity implements IHaveGog
 			boolean first = lastExhaustWindow == Integer.MIN_VALUE;
 			lastExhaustWindow = window;
 
-			if (!first) {
+			if (!first && SteamEngineConfig.EXHAUST_SOUND.get()) {
 				playExhaustSound();
 			}
 		}
 
-		if (isInExhaustWindow(angle)) {
+		if (SteamEngineConfig.EXHAUST_PARTICLES.get() && isInExhaustWindow(angle)) {
 			spawnExhaustParticles(exhaustProgress(angle) < EXHAUST_BURST ? 3 : 1);
 		}
 	}
@@ -499,7 +499,7 @@ public class SteamEngineBlockEntity extends SmartBlockEntity implements IHaveGog
 				portX(front),
 				portY(),
 				portZ(front),
-				SoundEvents.FIRE_EXTINGUISH,
+				AllSoundEvents.STEAM.getMainEvent(),
 				SoundSource.BLOCKS,
 				0.10F,
 				0.25F,

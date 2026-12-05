@@ -271,6 +271,8 @@ public class English {
 		provider.add(ConfigModule.translationKey("steam_engine", "heatup_seconds"), "Seconds the engine needs to heat up before outputting its full stress");
 		provider.add(ConfigModule.translationKey("steam_engine", "superheated_acceleration_multiplier"), "Divisor applied to the heat-up time when running on superheated steam");
 		provider.add(ConfigModule.translationKey("steam_engine", "superheated_output_multiplier"), "Stress output multiplier when running on superheated steam");
+		provider.add(ConfigModule.translationKey("steam_engine", "exhaust_particles"), "Spawn steam particles from the exhaust port");
+		provider.add(ConfigModule.translationKey("steam_engine", "exhaust_sound"), "Play a sound from the exhaust port");
 
 		provider.add(ConfigModule.translationKey("boiler_steam"), "Create Boiler Steam");
 		provider.add(ConfigModule.translationKey("boiler_steam", "buffer_multiplier"), "Steam buffer capacity multiplier (1000 mB per boiler block)");
@@ -348,6 +350,8 @@ public class English {
 				0 means no heat-up at all.""");
 		comment(provider, ConfigModule.translationKey("steam_engine", "superheated_acceleration_multiplier"), "Divisor applied to the heat-up time while running on superheated steam.\n" + "2.0 means the heat-up takes half as long.");
 		comment(provider, ConfigModule.translationKey("steam_engine", "superheated_output_multiplier"), "Stress output multiplier applied while running on superheated steam.");
+		comment(provider, ConfigModule.translationKey("steam_engine", "exhaust_particles"), "Whether the running flywheel engine emits smoke particles from its exhaust port.");
+		comment(provider, ConfigModule.translationKey("steam_engine", "exhaust_sound"), "Whether the running flywheel engine plays a sound from its exhaust port.");
 
 		comment(provider, ConfigModule.translationKey("boiler_steam", "buffer_multiplier"), "Buffer capacity = boiler block count * 1000 * this multiplier.\n" + "0 means the boiler stores no steam.");
 
