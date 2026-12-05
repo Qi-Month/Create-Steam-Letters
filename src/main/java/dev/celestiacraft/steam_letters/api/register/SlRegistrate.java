@@ -10,18 +10,12 @@ import com.tterrag.registrate.util.nullness.NonNullBiFunction;
 import dev.celestiacraft.steam_letters.api.machine.SteamEngineDriveSpec;
 import dev.celestiacraft.steam_letters.api.machine.SteamEngineSpec;
 import dev.celestiacraft.steam_letters.api.machine.SteamFlywheelSpec;
-import dev.celestiacraft.steam_letters.api.register.builder.BoilerBlockBuilder;
-import dev.celestiacraft.steam_letters.api.register.builder.BurnerBlockBuilder;
-import dev.celestiacraft.steam_letters.api.register.builder.RecipeTypeBuilder;
-import dev.celestiacraft.steam_letters.api.register.builder.SolarBoilerBlockBuilder;
-import dev.celestiacraft.steam_letters.api.register.builder.SteamEngineBlockBuilder;
-import dev.celestiacraft.steam_letters.api.register.builder.SteamFlywheelBlockBuilder;
+import dev.celestiacraft.steam_letters.api.register.builder.*;
 import dev.celestiacraft.steam_letters.common.block.boiler.SteamBoilerBlock;
 import dev.celestiacraft.steam_letters.common.block.burner.AbstractBurnerBlock;
 import dev.celestiacraft.steam_letters.common.block.engine.SteamEngineBlock;
 import dev.celestiacraft.steam_letters.common.block.flywheel.SteamFlywheelBlock;
 import dev.celestiacraft.steam_letters.common.block.solar_boiler.SolarBoilerBlock;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -29,6 +23,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 
@@ -56,8 +51,8 @@ public class SlRegistrate extends CreateRegistrate {
 
 	protected SlRegistrate(String modid) {
 		super(modid);
-		recipeTypes = DeferredRegister.create(Registries.RECIPE_TYPE, modid);
-		recipeSerializers = DeferredRegister.create(Registries.RECIPE_SERIALIZER, modid);
+		recipeTypes = DeferredRegister.create(ForgeRegistries.RECIPE_TYPES, modid);
+		recipeSerializers = DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, modid);
 	}
 
 	public static SlRegistrate create(String modid) {
