@@ -6,7 +6,6 @@ import com.simibubi.create.content.fluids.transfer.FillingRecipe;
 import com.simibubi.create.content.kinetics.deployer.DeployerApplicationRecipe;
 import dev.celestiacraft.steam_letters.CreateLettersSteam;
 import dev.celestiacraft.steam_letters.common.register.SlItems;
-import dev.celestiacraft.steam_letters.common.register.SlMaterials;
 import dev.celestiacraft.steam_letters.tags.SlFluidTags;
 import dev.celestiacraft.steam_letters.tags.SlItemTags;
 import net.minecraft.core.HolderLookup;
@@ -19,7 +18,7 @@ public class SlSequencedAssemblyRecipeGen extends SequencedAssemblyRecipeGen {
 		super(output, future, CreateLettersSteam.MODID);
 
 		create("steam_mechanism_1", (builder) -> {
-			return builder.require(SlMaterials.BRONZE_PLATE)
+			return builder.require(SlItemTags.BRONZE_PLATES)
 					.transitionTo(SlItems.INCOMPLETE_STEAM_MECHANISM)
 					.loops(2)
 					.addOutput(SlItems.STEAM_MECHANISM, 120)
@@ -32,7 +31,7 @@ public class SlSequencedAssemblyRecipeGen extends SequencedAssemblyRecipeGen {
 		});
 
 		create("steam_mechanism_2", (builder) -> {
-			return builder.require(SlMaterials.BRONZE_PLATE)
+			return builder.require(SlItemTags.BRONZE_INGOT)
 					.transitionTo(SlItems.INCOMPLETE_STEAM_MECHANISM)
 					.loops(2)
 					.addOutput(SlItems.STEAM_MECHANISM, 120)
