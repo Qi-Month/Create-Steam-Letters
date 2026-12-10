@@ -280,11 +280,12 @@ public class ItemTooltip {
 		}
 
 		SteamEngineDriveSpec spec = engineBlock.getDriveSpec();
+		double consumption = spec.getConsumption() > 0.0D ? spec.getConsumption() : SteamEngineConfig.CONSUMPTION.get();
 
 		addEmptyLine(tooltip);
 		line(tooltip, SlTranKeys.TOOLTIP_STEAM_ENGINE_SUMMARY);
 		line(tooltip, SlTranKeys.TOOLTIP_STEAM_ENGINE_OUTPUT, number(spec.getStrength()), number(spec.getSpeed()));
-		line(tooltip, SlTranKeys.TOOLTIP_STEAM_ENGINE_CONSUMPTION, number(spec.getConsumption()));
+		line(tooltip, SlTranKeys.TOOLTIP_STEAM_ENGINE_CONSUMPTION, number(consumption));
 		line(tooltip, SlTranKeys.TOOLTIP_STEAM_ENGINE_CAPACITY, spec.getCapacity());
 		line(tooltip, SlTranKeys.TOOLTIP_STEAM_ENGINE_HEATUP, number(SteamEngineConfig.HEATUP_SECONDS.get()));
 		line(tooltip, SlTranKeys.TOOLTIP_STEAM_ENGINE_DIRECT_DRAW, percent(SteamEngineConfig.SUCK_EFFICIENCY.get()));

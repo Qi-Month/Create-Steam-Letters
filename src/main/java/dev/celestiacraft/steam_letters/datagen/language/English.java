@@ -241,6 +241,8 @@ public class English {
 		provider.add(ConfigModule.translationKey("steam_boiler", "efficiency_2"), "Steam output multiplier of efficiency tier 2");
 		provider.add(ConfigModule.translationKey("steam_boiler", "efficiency_3"), "Steam output multiplier of efficiency tier 3");
 		provider.add(ConfigModule.translationKey("steam_boiler", "efficiency_4"), "Steam output multiplier of efficiency tier 4");
+		provider.add(ConfigModule.translationKey("steam_boiler", "large_production"), "Steam produced per boiler level per tick once assembled as a multiblock");
+		provider.add(ConfigModule.translationKey("steam_boiler", "production"), "Steam produced by a lone boiler block per tick at full efficiency");
 		provider.add(ConfigModule.translationKey("steam_boiler", "superheated_threshold_1"), "Heat percentage at which superheated production reaches tier 2");
 		provider.add(ConfigModule.translationKey("steam_boiler", "superheated_threshold_2"), "Heat percentage at which superheated production reaches tier 3");
 		provider.add(ConfigModule.translationKey("steam_boiler", "superheated_threshold_3"), "Heat percentage at which superheated production reaches tier 4");
@@ -250,6 +252,7 @@ public class English {
 		provider.add(ConfigModule.translationKey("steam_boiler", "superheated_production_4"), "Superheated steam output multiplier of tier 4");
 
 		provider.add(ConfigModule.translationKey("solar_boiler"), "Solar Boiler");
+		provider.add(ConfigModule.translationKey("solar_boiler", "production"), "Steam produced by the solar boiler per tick at full efficiency");
 		provider.add(ConfigModule.translationKey("solar_boiler", "render_fluid"), "Render fluid inside the solar boiler");
 		provider.add(ConfigModule.translationKey("solar_boiler", "sunlight_efficiency"), "Efficiency multiplier when the solar boiler has unobstructed sky access");
 		provider.add(ConfigModule.translationKey("solar_boiler", "artificial_light_efficiency"), "Efficiency multiplier when the solar boiler runs on artificial light");
@@ -266,6 +269,7 @@ public class English {
 		provider.add(ConfigModule.translationKey("steam_burner", "superheated_heatup_multiplier"), "Heat-up speed multiplier while burning superheated fuel");
 
 		provider.add(ConfigModule.translationKey("steam_engine"), "Steam Engine");
+		provider.add(ConfigModule.translationKey("steam_engine", "consumption"), "Steam consumed per tick while the flywheel engine runs at full load (mB)");
 		provider.add(ConfigModule.translationKey("steam_engine", "suck_efficiency"), "Ratio of steam gained when a flywheel engine draws steam directly from a boiler (0.75 = 25% loss)");
 		provider.add(ConfigModule.translationKey("steam_engine", "superheated_consumption_multiplier"), "Steam consumption multiplier of a flywheel engine running on superheated steam");
 		provider.add(ConfigModule.translationKey("steam_engine", "heatup_seconds"), "Seconds the engine needs to heat up before outputting its full stress");
@@ -320,6 +324,10 @@ public class English {
 		comment(provider, ConfigModule.translationKey("steam_boiler", "efficiency_2"), "Steam output multiplier of efficiency tier 2.");
 		comment(provider, ConfigModule.translationKey("steam_boiler", "efficiency_3"), "Steam output multiplier of efficiency tier 3.");
 		comment(provider, ConfigModule.translationKey("steam_boiler", "efficiency_4"), "Steam output multiplier of efficiency tier 4, i.e. the maximum boiler output.");
+		comment(provider, ConfigModule.translationKey("steam_boiler", "large_production"), """
+				Steam produced per tick for each boiler level once the boiler is assembled as a multiblock.
+				A lone block reads production instead.""");
+		comment(provider, ConfigModule.translationKey("steam_boiler", "production"), "Steam produced per tick by a lone boiler block at full efficiency.");
 		comment(provider, ConfigModule.translationKey("steam_boiler", "superheated_threshold_1"), "Heat percentage at which superheated production reaches tier 2.");
 		comment(provider, ConfigModule.translationKey("steam_boiler", "superheated_threshold_2"), "Heat percentage at which superheated production reaches tier 3.");
 		comment(provider, ConfigModule.translationKey("steam_boiler", "superheated_threshold_3"), "Heat percentage at which superheated production reaches its maximum rate.");
@@ -332,6 +340,7 @@ public class English {
 		comment(provider, ConfigModule.translationKey("solar_boiler", "sunlight_efficiency"), "Efficiency multiplier when the boiler has direct sky light (and no weather penalty).");
 		comment(provider, ConfigModule.translationKey("solar_boiler", "artificial_light_efficiency"), "Efficiency multiplier when the boiler is lit by block light instead of sky light.");
 		comment(provider, ConfigModule.translationKey("solar_boiler", "artificial_light_threshold"), "Minimum block light level for the artificial light path to be usable.");
+		comment(provider, ConfigModule.translationKey("solar_boiler", "production"), "Steam produced per tick at full efficiency, before the light and weather multipliers.");
 		comment(provider, ConfigModule.translationKey("solar_boiler", "require_daylight"), "Whether the sky light path additionally requires daytime.\n" + "Vanilla sky light level stays at 15 at night, so without this the boiler would " + "produce at full speed in complete darkness.");
 		comment(provider, ConfigModule.translationKey("solar_boiler", "rain_efficiency"), "Weather multiplier while it is raining at the boiler.");
 		comment(provider, ConfigModule.translationKey("solar_boiler", "thunder_efficiency"), "Weather multiplier while a thunder storm is raging at the boiler " + "(includes snow during thunder).");
@@ -350,6 +359,7 @@ public class English {
 				0 means no heat-up at all.""");
 		comment(provider, ConfigModule.translationKey("steam_engine", "superheated_acceleration_multiplier"), "Divisor applied to the heat-up time while running on superheated steam.\n" + "2.0 means the heat-up takes half as long.");
 		comment(provider, ConfigModule.translationKey("steam_engine", "superheated_output_multiplier"), "Stress output multiplier applied while running on superheated steam.");
+		comment(provider, ConfigModule.translationKey("steam_engine", "consumption"), "Steam consumed per tick while the flywheel engine runs at full load. 0 means no steam is drawn at all.");
 		comment(provider, ConfigModule.translationKey("steam_engine", "exhaust_particles"), "Whether the running flywheel engine emits smoke particles from its exhaust port.");
 		comment(provider, ConfigModule.translationKey("steam_engine", "exhaust_sound"), "Whether the running flywheel engine plays a sound from its exhaust port.");
 

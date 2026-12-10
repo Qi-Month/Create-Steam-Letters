@@ -31,6 +31,9 @@ import dev.celestiacraft.steam_letters.common.block.steam_hammer.SteamHammerBloc
 import dev.celestiacraft.steam_letters.common.block.steam_mixer.SteamMixerBlock;
 import dev.celestiacraft.steam_letters.common.block.steam_pump.BronzeSteamPumpBlock;
 import dev.celestiacraft.steam_letters.common.block.steam_saw.SteamSawBlock;
+import dev.celestiacraft.steam_letters.config.common.SolarBoilerConfig;
+import dev.celestiacraft.steam_letters.config.common.SteamBoilerConfig;
+import dev.celestiacraft.steam_letters.config.common.SteamEngineConfig;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraftforge.common.Tags;
@@ -130,8 +133,9 @@ public class SlBlocks {
 				.register();
 
 		BRONZE_BOILER = SlApis.REGISTRATE.boiler("bronze_boiler", SteamBoilerBlock::new)
+				.largeProduction(() -> SteamBoilerConfig.LARGE_PRODUCTION.get())
 				.capacity(SteamBoilerBlockEntity.DEFAULT_CAPACITY)
-				.production(SteamBoilerBlockEntity.DEFAULT_PRODUCTION)
+				.production(() -> SteamBoilerConfig.PRODUCTION.get())
 				.item(SteamBlockItem::new)
 				.model(ItemModelGen.withModel("block/steam/boiler/bronze"))
 				.build()
@@ -148,7 +152,7 @@ public class SlBlocks {
 
 		BRONZE_SOLAR_BOILER = SlApis.REGISTRATE.solarBoiler("bronze_solar_boiler", SolarBoilerBlock::new)
 				.capacity(SolarBoilerBlockEntity.DEFAULT_CAPACITY)
-				.production(SolarBoilerBlockEntity.DEFAULT_PRODUCTION)
+				.production(() -> SolarBoilerConfig.PRODUCTION.get())
 				.item(SteamBlockItem::new)
 				.model(ItemModelGen.withModel("block/steam/solar_boiler/bronze"))
 				.build()
@@ -214,7 +218,7 @@ public class SlBlocks {
 		BRONZE_STEAM_ENGINE = SlApis.REGISTRATE.steamEngine("bronze_steam_engine", SteamEngineBlock::new)
 				.strength(SteamEngineBlockEntity.DEFAULT_STRENGTH)
 				.speed(SteamEngineBlockEntity.DEFAULT_SPEED)
-				.consumption(SteamEngineBlockEntity.DEFAULT_CONSUMPTION)
+				.consumption(() -> SteamEngineConfig.CONSUMPTION.get())
 				.capacity(SteamEngineBlockEntity.DEFAULT_STORAGE)
 				.material(SlApis.loadResource("bronze"))
 				.item(SteamBlockItem::new)

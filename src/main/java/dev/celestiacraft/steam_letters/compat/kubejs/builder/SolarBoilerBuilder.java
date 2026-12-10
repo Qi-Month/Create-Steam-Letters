@@ -3,6 +3,7 @@ package dev.celestiacraft.steam_letters.compat.kubejs.builder;
 import dev.celestiacraft.steam_letters.api.machine.SteamEngineSpec;
 import dev.celestiacraft.steam_letters.common.block.solar_boiler.SolarBoilerBlock;
 import dev.celestiacraft.steam_letters.common.block.solar_boiler.SolarBoilerBlockEntity;
+import dev.celestiacraft.steam_letters.config.common.SolarBoilerConfig;
 import dev.celestiacraft.steam_letters.tags.SlBlockTags;
 import dev.celestiacraft.steam_letters.tags.SlItemTags;
 import dev.latvian.mods.kubejs.generator.AssetJsonGenerator;
@@ -35,7 +36,7 @@ public class SolarBoilerBuilder extends BoilerDeviceBuilder<SolarBoilerBlock, So
 
 	@Override
 	protected SolarBoilerBlock createBlock(BlockBehaviour.Properties properties) {
-		SteamEngineSpec spec = new SteamEngineSpec(capacityOr(() -> SolarBoilerBlockEntity.DEFAULT_CAPACITY), productionOr(() -> SolarBoilerBlockEntity.DEFAULT_PRODUCTION), () -> 0.0D);
+		SteamEngineSpec spec = new SteamEngineSpec(capacityOr(() -> SolarBoilerBlockEntity.DEFAULT_CAPACITY), productionOr(() -> SolarBoilerConfig.PRODUCTION.get()), () -> 0.0D);
 		return new SolarBoilerBlock(properties, spec, () -> blockEntityType);
 	}
 

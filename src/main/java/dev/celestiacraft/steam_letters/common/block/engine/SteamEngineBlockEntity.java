@@ -376,7 +376,8 @@ public class SteamEngineBlockEntity extends SmartBlockEntity implements IHaveGog
 
 	public double getTargetConsumption() {
 		double configured = driveSpec.getConsumption();
-		double consumption = configured > 0.0D ? configured : DEFAULT_CONSUMPTION;
+		// 未指定消耗量的设备(包括 KubeJS 脚本没写这一项的)跟随配置
+		double consumption = configured > 0.0D ? configured : SteamEngineConfig.CONSUMPTION.get();
 		if (isSuperheated()) {
 			consumption *= SteamEngineConfig.SUPERHEATED_CONSUMPTION_MULTIPLIER.get();
 		}

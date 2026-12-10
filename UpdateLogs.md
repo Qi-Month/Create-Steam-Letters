@@ -90,3 +90,10 @@
 
 - 修复了 `蒸汽构件` 原料不使用 `forge:plates/bronze` 或 `c:plates/bronze` Tag 的问题
 - 修复了 `蒸汽构件` 配方冲突的问题
+
+---
+
+# 2.1.8
+
+- 修复 **[Issue#20](https://github.com/Qi-Month/Create-Steam-Letters/issues/20)**(1.21.1)
+- 给`飞轮引擎`, `蒸汽锅炉`和`太阳能锅炉`添加配置项, 使其可以配置蒸汽生产/消耗的速率

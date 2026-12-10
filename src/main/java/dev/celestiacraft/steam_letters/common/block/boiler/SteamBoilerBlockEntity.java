@@ -705,7 +705,7 @@ public class SteamBoilerBlockEntity extends FluidTankBlockEntity {
 	}
 
 	/**
-	 * 单块锅炉的护目镜信息与改造前一致: 一台热源, 热量分档效率, 过热由热源自身判定.
+	 * 单方块锅炉的护目镜信息与改造前一致: 一台热源, 热量分档效率, 过热由热源自身判定.
 	 */
 	private static void appendLegacyTooltip(List<Component> tooltip, SteamBoilerBlockEntity boiler) {
 		IHeatSource source = boiler.getHeatSource();

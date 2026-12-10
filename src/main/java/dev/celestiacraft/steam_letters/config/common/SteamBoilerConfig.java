@@ -1,5 +1,6 @@
 package dev.celestiacraft.steam_letters.config.common;
 
+import dev.celestiacraft.steam_letters.common.block.boiler.SteamBoilerBlockEntity;
 import dev.celestiacraft.steam_letters.config.api.ConfigModule;
 import net.minecraftforge.common.ForgeConfigSpec;
 
@@ -12,6 +13,10 @@ import net.minecraftforge.common.ForgeConfigSpec;
  * 过热蒸汽另有一套产率阶梯, 区间是 100 到过热上限 (默认为最高热量的 200%), 默认分 125/150/175 三段阈值.
  */
 public class SteamBoilerConfig extends ConfigModule {
+	public static ForgeConfigSpec.DoubleValue
+			PRODUCTION,
+			LARGE_PRODUCTION;
+
 	public static ForgeConfigSpec.IntValue
 			EFFICIENCY_THRESHOLD_1,
 			EFFICIENCY_THRESHOLD_2,
@@ -40,6 +45,15 @@ public class SteamBoilerConfig extends ConfigModule {
 
 	@Override
 	protected void addConfigs() {
+		PRODUCTION = builder.translation(key("production"))
+				.comment("Steam produced per tick by a lone boiler block at full efficiency (mB/tick).")
+				.defineInRange("production", SteamBoilerBlockEntity.DEFAULT_PRODUCTION, 0.0D, 1000.0D);
+
+		LARGE_PRODUCTION = builder.translation(key("large_production"))
+				.comment("Steam produced per tick for each boiler level once the boiler is assembled as a multiblock (mB/tick).",
+						"A single block reads production instead.")
+				.defineInRange("large_production", SteamBoilerBlockEntity.DEFAULT_PRODUCTION, 0.0D, 1000.0D);
+
 		EFFICIENCY_THRESHOLD_1 = builder.translation(key("efficiency_threshold_1"))
 				.comment("Lowest heat percentage at which the boiler starts producing steam.")
 				.defineInRange("efficiency_threshold_1", 25, 0, 100);

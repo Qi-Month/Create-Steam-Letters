@@ -1,5 +1,6 @@
 package dev.celestiacraft.steam_letters.config.common;
 
+import dev.celestiacraft.steam_letters.common.block.solar_boiler.SolarBoilerBlockEntity;
 import dev.celestiacraft.steam_letters.config.api.ConfigModule;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -13,6 +14,7 @@ import net.minecraftforge.common.ForgeConfigSpec;
  */
 public class SolarBoilerConfig extends ConfigModule {
 	public static ForgeConfigSpec.DoubleValue
+			PRODUCTION,
 			SUNLIGHT_EFFICIENCY,
 			ARTIFICIAL_LIGHT_EFFICIENCY,
 			RAIN_EFFICIENCY,
@@ -30,6 +32,10 @@ public class SolarBoilerConfig extends ConfigModule {
 
 	@Override
 	protected void addConfigs() {
+		PRODUCTION = builder.translation(key("production"))
+				.comment("Steam produced per tick at full efficiency, before the light and weather multipliers (mB/tick).")
+				.defineInRange("production", SolarBoilerBlockEntity.DEFAULT_PRODUCTION, 0.0D, 1000.0D);
+
 		RENDER_FLUID = builder.translation(key("render_fluid"))
 				.comment("Whether or not fluids inside the solar boiler will be rendered.")
 				.define("render_fluid", true);
