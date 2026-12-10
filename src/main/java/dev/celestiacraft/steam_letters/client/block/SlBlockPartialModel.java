@@ -126,6 +126,49 @@ public class SlBlockPartialModel {
 		}
 	}
 
+	/**
+	 * 判断这些模型是否已经烘焙完成.
+	 * <p>
+	 * {@link PartialModel#get()} 在模型烘焙结束前返回 {@code null}, 拿去渲染会抛空指针; 后端渲染与
+	 * 可视化在画之前都先问一句, 缺失时退化为不画.
+	 */
+	public static boolean isBaked(PartialModel... models) {
+		for (PartialModel model : models) {
+			if (model == null || model.get() == null) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
+	 * 本类登记过的全部模型, 供 {@code ModelEvent.RegisterAdditional} 兜底注册.
+	 * <p>
+	 * Flywheel 只在它自己的监听器里注册那一刻已经存在的模型; 晚于它创建的模型这一轮烘焙会被跳过,
+	 * 直到下一次资源重载才补得上.
+	 */
+	public static List<PartialModel> models() {
+		List<PartialModel> models = new ArrayList<>(List.of(
+				STEAM_HAMMER,
+				STEAM_BOILER_COMPONENT,
+				SPOUT_TOP,
+				SPOUT_MIDDLE,
+				SPOUT_BOTTOM,
+				STEAM_FLYWHEEL_WHEEL,
+				STEAM_FLYWHEEL_UPPER_ROTATING,
+				STEAM_FLYWHEEL_LOWER_ROTATING,
+				STEAM_FLYWHEEL_UPPER_SLIDING,
+				STEAM_FLYWHEEL_LOWER_SLIDING,
+				STEAM_MIXER_HEAD,
+				STEAM_MIXER_POLE,
+				STEAM_MIXER_COGWHEEL
+		));
+
+		models.addAll(FLYWHEEL_PARTS.values());
+		return models;
+	}
+
 	private static boolean isBuiltinBronze(ResourceLocation material) {
 		return SlApis.loadResource("bronze").equals(material);
 	}

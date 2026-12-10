@@ -26,6 +26,10 @@ public class AdvancedSpoutRenderer extends SafeBlockEntityRenderer<AdvancedSpout
 
 	@Override
 	protected void renderSafe(AdvancedSpoutBlockEntity entity, float partialTicks, PoseStack stack, MultiBufferSource source, int light, int overlay) {
+		if (!SlBlockPartialModel.isBaked(BITS)) {
+			return;
+		}
+
 		SmartFluidTankBehaviour tank = entity.getBehaviour(SmartFluidTankBehaviour.TYPE);
 		if (tank == null) {
 			return;

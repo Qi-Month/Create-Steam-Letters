@@ -31,6 +31,10 @@ public class SteamHammerRenderer extends KineticBlockEntityRenderer<SteamHammerB
 			return;
 		}
 
+		if (!SlBlockPartialModel.isBaked(SlBlockPartialModel.STEAM_HAMMER)) {
+			return;
+		}
+
 		BlockState blockState = entity.getBlockState();
 		PressingBehaviour pressingBehaviour = entity.pressingBehaviour;
 

@@ -52,6 +52,17 @@ public class SteamFlywheelRenderer extends KineticBlockEntityRenderer<SteamFlywh
 		BlockState state = entity.getBlockState();
 		Direction facing = state.getValue(HorizontalKineticBlock.HORIZONTAL_FACING);
 
+		ResourceLocation material = material(state);
+		if (!SlBlockPartialModel.isBaked(
+				SlBlockPartialModel.flywheelWheel(material),
+				SlBlockPartialModel.flywheelConnector(material, SlBlockPartialModel.UPPER_ROTATING_CONNECTOR),
+				SlBlockPartialModel.flywheelConnector(material, SlBlockPartialModel.LOWER_ROTATING_CONNECTOR),
+				SlBlockPartialModel.flywheelConnector(material, SlBlockPartialModel.UPPER_SLIDING_CONNECTOR),
+				SlBlockPartialModel.flywheelConnector(material, SlBlockPartialModel.LOWER_SLIDING_CONNECTOR)
+		)) {
+			return;
+		}
+
 		float speed = entity.visualSpeed.get(partialTicks) * 3.0F / 10.0F;
 		float angle = entity.angle + speed * partialTicks;
 
@@ -66,8 +77,6 @@ public class SteamFlywheelRenderer extends KineticBlockEntityRenderer<SteamFlywh
 			boolean flipAngle = connection.getAxis() == Direction.Axis.X ^ connection.getAxisDirection() == Direction.AxisDirection.NEGATIVE;
 			float rotation = flipAngle ? -angle : angle;
 
-			ResourceLocation material = material(state);
-
 			transformConnector(rotateToFacing(CachedBuffers.partial(SlBlockPartialModel.flywheelConnector(material, SlBlockPartialModel.UPPER_ROTATING_CONNECTOR), state), connection), true, true, rotation, flip).light(connectorLight).renderInto(stack, buffer);
 			transformConnector(rotateToFacing(CachedBuffers.partial(SlBlockPartialModel.flywheelConnector(material, SlBlockPartialModel.LOWER_ROTATING_CONNECTOR), state), connection), false, true, rotation, flip).light(connectorLight).renderInto(stack, buffer);
 			transformConnector(rotateToFacing(CachedBuffers.partial(SlBlockPartialModel.flywheelConnector(material, SlBlockPartialModel.UPPER_SLIDING_CONNECTOR), state), connection), true, false, rotation, flip).light(connectorLight).renderInto(stack, buffer);
@@ -77,7 +86,7 @@ public class SteamFlywheelRenderer extends KineticBlockEntityRenderer<SteamFlywh
 		BlockState referenceState = state.rotate(entity.getLevel(), entity.getBlockPos(), Rotation.CLOCKWISE_90);
 		Direction referenceFacing = referenceState.getValue(HorizontalKineticBlock.HORIZONTAL_FACING);
 
-		SuperByteBuffer wheel = CachedBuffers.partialFacing(SlBlockPartialModel.flywheelWheel(material(state)), referenceState, referenceFacing);
+		SuperByteBuffer wheel = CachedBuffers.partialFacing(SlBlockPartialModel.flywheelWheel(material), referenceState, referenceFacing);
 		kineticRotationTransform(wheel, entity, facing.getAxis(), AngleHelper.rad(angle), light);
 		wheel.renderInto(stack, buffer);
 	}

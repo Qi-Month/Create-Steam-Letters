@@ -6,6 +6,7 @@ import dev.celestiacraft.steam_letters.api.SlApis;
 import dev.celestiacraft.steam_letters.api.machine.SteamEngineSpec;
 import dev.celestiacraft.steam_letters.common.block.boiler.SteamBoilerBlock;
 import dev.celestiacraft.steam_letters.common.block.boiler.SteamBoilerBlockEntity;
+import dev.celestiacraft.steam_letters.config.common.SteamBoilerConfig;
 import dev.celestiacraft.steam_letters.config.common.SteamBurnerConfig;
 import dev.celestiacraft.steam_letters.tags.SlBlockTags;
 import dev.celestiacraft.steam_letters.tags.SlItemTags;
@@ -48,7 +49,7 @@ public class BoilerBuilder extends BoilerDeviceBuilder<SteamBoilerBlock, SteamBo
 
 	@Override
 	protected SteamBoilerBlock createBlock(BlockBehaviour.Properties properties) {
-		DoubleSupplier production = productionOr(() -> SteamBoilerBlockEntity.DEFAULT_PRODUCTION);
+		DoubleSupplier production = productionOr(() -> SteamBoilerConfig.PRODUCTION.get());
 		SteamEngineSpec spec = new SteamEngineSpec(
 				capacityOr(() -> SteamBoilerBlockEntity.DEFAULT_CAPACITY),
 				production,

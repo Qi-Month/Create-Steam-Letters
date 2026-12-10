@@ -267,6 +267,7 @@ public class Chinese {
 		provider.add(ConfigModule.translationKey("solar_boiler"), "太阳能锅炉");
 		provider.add(ConfigModule.translationKey("solar_boiler", "artificial_light_efficiency"), "人造光下太阳能锅炉的产出效率倍率");
 		provider.add(ConfigModule.translationKey("solar_boiler", "artificial_light_threshold"), "判定为人造光所需的最低方块光照等级");
+		provider.add(ConfigModule.translationKey("solar_boiler", "production"), "太阳能锅炉满效率时每 tick 产出的蒸汽量");
 		provider.add(ConfigModule.translationKey("solar_boiler", "rain_efficiency"), "降雨天气的效率倍率");
 		provider.add(ConfigModule.translationKey("solar_boiler", "render_fluid"), "是否渲染太阳能锅炉内部的流体");
 		provider.add(ConfigModule.translationKey("solar_boiler", "require_daylight"), "太阳光路是否额外要求处于白天(原版天空光等级在夜间仍为满值)");
@@ -284,6 +285,8 @@ public class Chinese {
 		provider.add(ConfigModule.translationKey("steam_boiler", "efficiency_2"), "锅炉第 2 档运行效率的产出倍率");
 		provider.add(ConfigModule.translationKey("steam_boiler", "efficiency_3"), "锅炉第 3 档运行效率的产出倍率");
 		provider.add(ConfigModule.translationKey("steam_boiler", "efficiency_4"), "锅炉第 4 档运行效率的产出倍率");
+		provider.add(ConfigModule.translationKey("steam_boiler", "large_production"), "锅炉组成多方块结构后每级每 tick 的产出量");
+		provider.add(ConfigModule.translationKey("steam_boiler", "production"), "单方块锅炉满效率时每 tick 产出的蒸汽量");
 		provider.add(ConfigModule.translationKey("steam_boiler", "efficiency_threshold_1"), "锅炉进入第 1 档效率所需的热量百分比");
 		provider.add(ConfigModule.translationKey("steam_boiler", "efficiency_threshold_2"), "锅炉进入第 2 档效率所需的热量百分比");
 		provider.add(ConfigModule.translationKey("steam_boiler", "efficiency_threshold_3"), "锅炉进入第 3 档效率所需的热量百分比");
@@ -304,6 +307,7 @@ public class Chinese {
 		provider.add(ConfigModule.translationKey("steam_burner", "superheated_heatup_multiplier"), "燃烧过热燃料时的升温速度倍率");
 
 		provider.add(ConfigModule.translationKey("steam_engine"), "飞轮引擎");
+		provider.add(ConfigModule.translationKey("steam_engine", "consumption"), "飞轮引擎满负荷运转时每 tick 的蒸汽消耗量(mB)");
 		provider.add(ConfigModule.translationKey("steam_engine", "exhaust_particles"), "排气口喷出烟雾粒子");
 		provider.add(ConfigModule.translationKey("steam_engine", "exhaust_sound"), "排气口播放音效");
 		provider.add(ConfigModule.translationKey("steam_engine", "heatup_seconds"), "预热时长(秒)");
@@ -347,6 +351,7 @@ public class Chinese {
 
 		comment(provider, ConfigModule.translationKey("solar_boiler", "artificial_light_efficiency"), "锅炉被方块光照亮而非天空光时的效率倍率.");
 		comment(provider, ConfigModule.translationKey("solar_boiler", "artificial_light_threshold"), "人造光路可用所需的最低方块光照等级.");
+		comment(provider, ConfigModule.translationKey("solar_boiler", "production"), "满效率时每 tick 产出的蒸汽量, 光照与天气倍率另计.");
 		comment(provider, ConfigModule.translationKey("solar_boiler", "rain_efficiency"), "锅炉所在位置降雨时的天气倍率.");
 		comment(provider, ConfigModule.translationKey("solar_boiler", "render_fluid"), """
 				是否渲染太阳能锅炉内部的流体.
@@ -373,6 +378,10 @@ public class Chinese {
 		comment(provider, ConfigModule.translationKey("steam_boiler", "efficiency_2"), "第 2 档效率时的蒸汽产出倍率.");
 		comment(provider, ConfigModule.translationKey("steam_boiler", "efficiency_3"), "第 3 档效率时的蒸汽产出倍率.");
 		comment(provider, ConfigModule.translationKey("steam_boiler", "efficiency_4"), "第 4 档效率时的蒸汽产出倍率, 即锅炉的最大产出.");
+		comment(provider, ConfigModule.translationKey("steam_boiler", "large_production"), """
+				组成多方块结构后每级每 tick 的产出量.
+				单方块锅炉读取 production.""");
+		comment(provider, ConfigModule.translationKey("steam_boiler", "production"), "单方块锅炉满效率时每 tick 产出的蒸汽量.");
 		comment(provider, ConfigModule.translationKey("steam_boiler", "efficiency_threshold_1"), "锅炉开始产出蒸汽所需的最低热量百分比.");
 		comment(provider, ConfigModule.translationKey("steam_boiler", "efficiency_threshold_2"), "锅炉进入第 2 档效率所需的热量百分比.");
 		comment(provider, ConfigModule.translationKey("steam_boiler", "efficiency_threshold_3"), "锅炉进入第 3 档效率所需的热量百分比.");
@@ -393,6 +402,9 @@ public class Chinese {
 				燃烧过热燃料且热量未达到最高热量时, 升温时间除以该倍率.
 				4.0 表示升温速度快 4 倍.""");
 
+		comment(provider, ConfigModule.translationKey("steam_engine", "consumption"), """
+				飞轮引擎满负荷运转时每 tick 消耗的蒸汽量(mB).
+				0 表示引擎运转时不消耗蒸汽.""");
 		comment(provider, ConfigModule.translationKey("steam_engine", "exhaust_particles"), "飞轮引擎运转时是否从排气口喷出烟雾粒子.");
 		comment(provider, ConfigModule.translationKey("steam_engine", "exhaust_sound"), "飞轮引擎运转时是否播放排气音效.");
 		comment(provider, ConfigModule.translationKey("steam_engine", "heatup_seconds"), """

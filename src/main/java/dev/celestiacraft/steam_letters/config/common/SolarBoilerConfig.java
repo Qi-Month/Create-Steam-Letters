@@ -1,18 +1,20 @@
 package dev.celestiacraft.steam_letters.config.common;
 
+import dev.celestiacraft.steam_letters.common.block.solar_boiler.SolarBoilerBlockEntity;
 import dev.celestiacraft.steam_letters.config.api.ConfigModule;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * 太阳能锅炉的环境效率配置.
+ * 太阳能锅炉的产量与环境效率配置.
  * <p>
  * 天气系数只乘在已经选中的光路上 (太阳光或人造光), 不与光照基础效率混为一谈.
  * 例: 人造光 50% x 雨天 50% = 25%.
  */
 public class SolarBoilerConfig extends ConfigModule {
 	public static ModConfigSpec.DoubleValue
+			PRODUCTION,
 			SUNLIGHT_EFFICIENCY,
 			ARTIFICIAL_LIGHT_EFFICIENCY,
 			RAIN_EFFICIENCY,
@@ -30,6 +32,10 @@ public class SolarBoilerConfig extends ConfigModule {
 
 	@Override
 	protected void addConfigs() {
+		PRODUCTION = builder.translation(key("production"))
+				.comment("Steam produced per tick at full efficiency, before the light and weather multipliers (mB/tick).")
+				.defineInRange("production", SolarBoilerBlockEntity.DEFAULT_PRODUCTION, 0.0D, 1000.0D);
+
 		RENDER_FLUID = builder.translation(key("render_fluid"))
 				.comment("Whether or not fluids inside the solar boiler will be rendered.")
 				.define("render_fluid", true);

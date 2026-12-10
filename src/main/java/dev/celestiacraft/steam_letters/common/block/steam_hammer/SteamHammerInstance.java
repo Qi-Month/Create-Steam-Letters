@@ -16,6 +16,15 @@ import org.joml.Quaternionf;
 public class SteamHammerInstance extends ShaftVisual<SteamHammerBlockEntity> implements SimpleDynamicVisual {
 	private final OrientedInstance pressHead;
 
+	/**
+	 * 模型尚未烘焙时返回 null, 由 Flywheel 跳过该方块的视觉.
+	 */
+	public static SteamHammerInstance create(VisualizationContext context, SteamHammerBlockEntity entity, float partialTick) {
+		return SlBlockPartialModel.isBaked(SlBlockPartialModel.STEAM_HAMMER)
+				? new SteamHammerInstance(context, entity, partialTick)
+				: null;
+	}
+
 	public SteamHammerInstance(VisualizationContext context, SteamHammerBlockEntity entity, float partialTick) {
 		super(context, entity, partialTick);
 

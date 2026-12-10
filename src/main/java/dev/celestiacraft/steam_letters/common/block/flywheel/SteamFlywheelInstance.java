@@ -38,6 +38,23 @@ public class SteamFlywheelInstance extends ShaftVisual<SteamFlywheelBlockEntity>
 	private final Matrix4f baseTransform = new Matrix4f();
 	private float lastAngle = Float.NaN;
 
+	/**
+	 * 模型尚未烘焙时返回 null, 由 Flywheel 跳过该方块的视觉.
+	 */
+	public static SteamFlywheelInstance create(VisualizationContext context, SteamFlywheelBlockEntity entity, float partialTick) {
+		ResourceLocation material = entity.getBlockState().getBlock() instanceof SteamFlywheelBlock flywheel
+				? flywheel.getMaterial()
+				: SlApis.loadResource("bronze");
+
+		return SlBlockPartialModel.isBaked(
+				SlBlockPartialModel.flywheelWheel(material),
+				SlBlockPartialModel.flywheelConnector(material, SlBlockPartialModel.UPPER_ROTATING_CONNECTOR),
+				SlBlockPartialModel.flywheelConnector(material, SlBlockPartialModel.LOWER_ROTATING_CONNECTOR),
+				SlBlockPartialModel.flywheelConnector(material, SlBlockPartialModel.UPPER_SLIDING_CONNECTOR),
+				SlBlockPartialModel.flywheelConnector(material, SlBlockPartialModel.LOWER_SLIDING_CONNECTOR)
+		) ? new SteamFlywheelInstance(context, entity, partialTick) : null;
+	}
+
 	public SteamFlywheelInstance(VisualizationContext context, SteamFlywheelBlockEntity entity, float partialTick) {
 		super(context, entity, partialTick);
 

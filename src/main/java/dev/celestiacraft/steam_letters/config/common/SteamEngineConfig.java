@@ -1,5 +1,6 @@
 package dev.celestiacraft.steam_letters.config.common;
 
+import dev.celestiacraft.steam_letters.common.block.engine.SteamEngineBlockEntity;
 import dev.celestiacraft.steam_letters.config.api.ConfigModule;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
@@ -12,6 +13,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public class SteamEngineConfig extends ConfigModule {
 	public static ModConfigSpec.DoubleValue
+			CONSUMPTION,
 			SUCK_EFFICIENCY,
 			SUPERHEATED_CONSUMPTION_MULTIPLIER,
 			HEATUP_SECONDS,
@@ -28,6 +30,11 @@ public class SteamEngineConfig extends ConfigModule {
 
 	@Override
 	protected void addConfigs() {
+		CONSUMPTION = builder.translation(key("consumption"))
+				.comment("Steam consumed per tick (mB) while the flywheel engine runs at full load.",
+						"0 means the engine runs without drawing any steam.")
+				.defineInRange("consumption", SteamEngineBlockEntity.DEFAULT_CONSUMPTION, 0.0D, 1000.0D);
+
 		SUCK_EFFICIENCY = builder.translation(key("suck_efficiency"))
 				.comment("Efficiency (0~1) of steam drawn directly from an adjacent boiler.",
 					"4n mB is drawn out of the boiler per tick while only 3n mB reaches "

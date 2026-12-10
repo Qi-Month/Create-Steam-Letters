@@ -634,7 +634,7 @@ public class SteamBoilerBlockEntity extends FluidTankBlockEntity {
 	}
 
 	/**
-	 * 单块锅炉的护目镜读数: 热量与效率按百分比显示, 过热状态由正下方燃烧室决定.
+	 * 单方块锅炉的护目镜读数: 热量与效率按百分比显示, 过热状态由正下方燃烧室决定.
 	 */
 	private static void appendLegacyTooltip(List<Component> tooltip, SteamBoilerBlockEntity boiler) {
 		IHeatSource source = boiler.getHeatSource();

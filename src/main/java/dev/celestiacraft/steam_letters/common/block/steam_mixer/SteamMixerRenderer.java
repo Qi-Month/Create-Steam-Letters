@@ -31,6 +31,14 @@ public class SteamMixerRenderer extends KineticBlockEntityRenderer<SteamMixerBlo
 			return;
 		}
 
+		if (!SlBlockPartialModel.isBaked(
+				SlBlockPartialModel.STEAM_MIXER_COGWHEEL,
+				SlBlockPartialModel.STEAM_MIXER_POLE,
+				SlBlockPartialModel.STEAM_MIXER_HEAD
+		)) {
+			return;
+		}
+
 		BlockState blockState = entity.getBlockState();
 		VertexConsumer solidBuffer = source.getBuffer(RenderType.solid());
 

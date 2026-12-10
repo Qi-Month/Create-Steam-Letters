@@ -61,13 +61,13 @@ public class SlBlockEntities {
 				.register();
 
 		STEAM_HAMMER = SlApis.REGISTRATE.blockEntity("steam_hammer", SteamHammerBlockEntity::new)
-				.visual(() -> SteamHammerInstance::new)
+				.visual(() -> SteamHammerInstance::create)
 				.renderer(() -> SteamHammerRenderer::new)
 				.validBlock(SlBlocks.STEAM_HAMMER)
 				.register();
 
 		STEAM_MIXER = SlApis.REGISTRATE.blockEntity("steam_mixer", SteamMixerBlockEntity::new)
-				.visual(() -> SteamMixerInstance::new)
+				.visual(() -> SteamMixerInstance::create)
 				.renderer(() -> SteamMixerRenderer::new)
 				.validBlock(SlBlocks.STEAM_MIXER)
 				.register();
@@ -97,7 +97,7 @@ public class SlBlockEntities {
 				.register();
 
 		STEAM_FLYWHEEL = SlApis.REGISTRATE.blockEntity("steam_flywheel", SteamFlywheelBlockEntity::new)
-				.visual(() -> SteamFlywheelInstance::new)
+				.visual(() -> SteamFlywheelInstance::create)
 				.renderer(() -> SteamFlywheelRenderer::new)
 				.validBlock(SlBlocks.BRONZE_STEAM_FLYWHEEL)
 				.register();

@@ -19,6 +19,17 @@ public class SteamMixerInstance extends SingleAxisRotatingVisual<SteamMixerBlock
 	private final RotatingInstance mixerHead;
 	private final OrientedInstance mixerPole;
 
+	/**
+	 * 模型尚未烘焙时返回 null, 由 Flywheel 跳过该方块的视觉.
+	 */
+	public static SteamMixerInstance create(VisualizationContext context, SteamMixerBlockEntity entity, float partialTick) {
+		return SlBlockPartialModel.isBaked(
+				SlBlockPartialModel.STEAM_MIXER_COGWHEEL,
+				SlBlockPartialModel.STEAM_MIXER_HEAD,
+				SlBlockPartialModel.STEAM_MIXER_POLE
+		) ? new SteamMixerInstance(context, entity, partialTick) : null;
+	}
+
 	public SteamMixerInstance(VisualizationContext context, SteamMixerBlockEntity entity, float partialTick) {
 		super(context, entity, partialTick, Models.partial(SlBlockPartialModel.STEAM_MIXER_COGWHEEL));
 

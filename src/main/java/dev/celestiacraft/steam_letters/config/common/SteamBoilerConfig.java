@@ -1,10 +1,14 @@
 package dev.celestiacraft.steam_letters.config.common;
 
+import dev.celestiacraft.steam_letters.common.block.boiler.SteamBoilerBlockEntity;
 import dev.celestiacraft.steam_letters.config.api.ConfigModule;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * 锅炉效率阶梯配置.
+ * 锅炉产量与效率阶梯配置.
+ * <p>
+ * 每 tick 产汽量由 {@code production} (单块) 与 {@code large_production} (多方块每级) 给出,
+ * 效率阶梯只决定这份产量乘上多少.
  * <p>
  * 阈值以「热量占燃烧室最高热量的百分比」表达, 默认 25/50/75/100 即文档中的 25/50/75/100 刻度
  * (默认 maxHeat = 100 时两者等价). 热量低于最低阈值时锅炉不产汽.
@@ -12,6 +16,10 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * 过热蒸汽另有一套产率阶梯, 区间是 100 到过热上限 (默认为最高热量的 200%), 默认分 125/150/175 三段阈值.
  */
 public class SteamBoilerConfig extends ConfigModule {
+	public static ModConfigSpec.DoubleValue
+			PRODUCTION,
+			LARGE_PRODUCTION;
+
 	public static ModConfigSpec.IntValue
 			EFFICIENCY_THRESHOLD_1,
 			EFFICIENCY_THRESHOLD_2,
@@ -40,6 +48,15 @@ public class SteamBoilerConfig extends ConfigModule {
 
 	@Override
 	protected void addConfigs() {
+		PRODUCTION = builder.translation(key("production"))
+				.comment("Steam produced per tick by a lone boiler block at full efficiency (mB/tick).")
+				.defineInRange("production", SteamBoilerBlockEntity.DEFAULT_PRODUCTION, 0.0D, 1000.0D);
+
+		LARGE_PRODUCTION = builder.translation(key("large_production"))
+				.comment("Steam produced per tick for each boiler level once the boiler is assembled as a multiblock (mB/tick).",
+						"A single block reads production instead.")
+				.defineInRange("large_production", SteamBoilerBlockEntity.DEFAULT_PRODUCTION, 0.0D, 1000.0D);
+
 		EFFICIENCY_THRESHOLD_1 = builder.translation(key("efficiency_threshold_1"))
 				.comment("Lowest heat percentage at which the boiler starts producing steam.")
 				.defineInRange("efficiency_threshold_1", 25, 0, 100);

@@ -17,9 +17,11 @@ import dev.celestiacraft.steam_letters.common.fluid.SteamFluidClient;
 import dev.celestiacraft.steam_letters.common.fluid.SteamFluidFlowing;
 import dev.celestiacraft.steam_letters.common.register.SlFluids;
 import dev.celestiacraft.steam_letters.common.register.SlParticles;
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackResources;
@@ -33,6 +35,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
@@ -42,6 +45,7 @@ import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import java.nio.file.FileSystem;
@@ -52,17 +56,29 @@ import java.util.Optional;
 @EventBusSubscriber(modid = CreateLettersSteam.MODID, value = Dist.CLIENT)
 public class SlClientSetup {
 	@SubscribeEvent
-	public static void onClientSetup(FMLClientSetupEvent event) {
+	public static void onCommonSetup(FMLCommonSetupEvent event) {
 		event.enqueueWork(() -> {
 			SlBlockPartialModel.init();
+			preloadFlywheelModels();
+		});
+	}
 
+	@SubscribeEvent
+	public static void onClientSetup(FMLClientSetupEvent event) {
+		event.enqueueWork(() -> {
 			SlPonderPlugin.register();
 			registerDynamicFlywheelVisuals();
-			preloadFlywheelModels();
 
 			applyTranslucentLayer(SlFluids.STEAM);
 			applyTranslucentLayer(SlFluids.SUPERHEATED_STEAM);
 		});
+	}
+
+	@SubscribeEvent
+	public static void onRegisterAdditionalModels(ModelEvent.RegisterAdditional event) {
+		for (PartialModel model : SlBlockPartialModel.models()) {
+			event.register(ModelResourceLocation.standalone(model.modelLocation()));
+		}
 	}
 
 	@SubscribeEvent
@@ -114,7 +130,7 @@ public class SlClientSetup {
 	private static void registerDynamicFlywheelVisuals() {
 		for (BlockEntityType<SteamFlywheelBlockEntity> type : SteamFlywheelBlockEntity.DYNAMIC_TYPES) {
 			SimpleBlockEntityVisualizer.builder(type)
-					.factory(SteamFlywheelInstance::new)
+					.factory(SteamFlywheelInstance::create)
 					.neverSkipVanillaRender()
 					.apply();
 		}
